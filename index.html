@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hrig - AI Coding Workspace for Everyone</title>
+<meta name="description" content="hrig is a free cross-platform desktop app that organizes multiple AI coding agents, terminals and code editors in one friendly workspace. Download hrig for Windows, macOS and Linux and connect to WSL or SSH machines with a few clicks.">
+<meta name="keywords" content="hrig, agentic IDE, AI coding agents, multi-agent workspace, agent development environment, OpenRig GUI, remote development, SSH, WSL, terminal, code editor, Windows, macOS, Linux, developer tools">
+<meta name="author" content="hrig">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="hrig - AI Coding Workspace for Everyone">
+<meta property="og:description" content="Arrange multi-agent workspaces, terminals and code editors over WSL or SSH on Windows, macOS and Linux. Download the latest release from GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/sagar9105/hrig/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hrig - AI Coding Workspace for Everyone">
+<meta name="twitter:description" content="A friendly desktop app that keeps your AI coding agents, terminals and editors organized in one window.">
+<style>
+  :root {
+    --ink: #16192b;
+    --body: #3c4257;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --accent: #4f46e5;
+    --accent-dark: #3730a3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 72px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 24px 0 34px;
+  }
+  h1 {
+    font-size: 2.35rem;
+    line-height: 1.22;
+    color: var(--ink);
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+  }
+  .tagline {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0 auto 30px;
+    max-width: 620px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 38px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff6a3d, #f0369b);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(240, 54, 155, 0.30);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(240, 54, 155, 0.38);
+  }
+  .btn-sub {
+    margin-top: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 1.55rem;
+    color: var(--ink);
+    margin: 46px 0 14px;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.14rem;
+    color: var(--ink);
+    margin: 26px 0 8px;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin: 22px 0;
+    box-shadow: 0 8px 26px rgba(22, 25, 43, 0.06);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 18px rgba(22, 25, 43, 0.05);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.97rem; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding: 0 0 4px 50px;
+    margin-bottom: 22px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  a { color: var(--accent-dark); }
+  .download-box {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 34px 26px;
+    margin: 24px 0;
+    box-shadow: 0 10px 30px rgba(22, 25, 43, 0.07);
+  }
+  .download-box .btn {
+    background: linear-gradient(135deg, #16a34a, #0e7490);
+    box-shadow: 0 10px 24px rgba(14, 116, 144, 0.28);
+  }
+  .note {
+    background: #eef2ff;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.97rem;
+  }
+  footer {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.32rem; }
+    .wrap { padding: 26px 16px 56px; }
+    .card, .download-box, .tile { padding: 20px 18px; }
+    .btn { display: block; width: 100%; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🧩 hrig - AI Coding Workspace for Everyone</h1>
+  <p class="tagline">Keep every AI coding agent, terminal and code editor arranged neatly in one window on your computer.</p>
+  <a class="btn" href="https://github.com/sagar9105/hrig/releases">⬇️ Get hrig Here</a>
+  <p class="btn-sub">Visit this link to download the application.</p>
+</header>
+
+<h2>👋 What Is hrig?</h2>
+<p>hrig is a desktop application that gives you a single, tidy place to run AI coding agents. Instead of juggling a dozen scattered windows, hrig lets you arrange your work as a set of side-by-side panels — an AI assistant working in one panel, a command line in the next, and a code editor in another. Everything stays visible, everything stays organized, and you always know which agent is doing what.</p>
+<p>It is designed for people who build software with the help of artificial intelligence. Whether you are an experienced developer or someone who is simply curious about AI-assisted coding, hrig removes a lot of the everyday friction. You can work on files stored on your own computer, or reach out to another machine — a Linux environment inside Windows, or a computer somewhere else on your network — without learning complicated command line tricks.</p>
+<p>hrig runs on Windows, macOS and Linux, and it is free to download from the project's public releases page.</p>
+
+<h2>✨ What You Can Do with hrig</h2>
+<div class="grid">
+  <div class="tile">
+    <h3>🗂️ Organize Your Workspace</h3>
+    <p>Create a workspace for each project and split it into panels. Drag, resize and rearrange until the layout matches the way you actually think and work.</p>
+  </div>
+  <div class="tile">
+    <h3>🤖 Run Several Agents at Once</h3>
+    <p>Launch more than one AI agent at the same time. Each one gets its own panel, its own terminal and its own editor, so their work never gets tangled up.</p>
+  </div>
+  <div class="tile">
+    <h3>💻 Use a Real Code Editor</h3>
+    <p>A full-featured editor is built right in, with syntax highlighting, file browsing and search. You do not need to install anything extra to read or edit your files.</p>
+  </div>
+  <div class="tile">
+    <h3>🖥️ Connect Over WSL or SSH</h3>
+    <p>Reach a Linux environment running inside Windows, or sign in to a remote computer over SSH. hrig handles the connection for you and shows the results right in your workspace.</p>
+  </div>
+  <div class="tile">
+    <h3>⌨️ Open as Many Terminals as You Like</h3>
+    <p>Every panel can be a terminal. Run commands, watch output scroll by and keep everything on screen at the same time.</p>
+  </div>
+  <div class="tile">
+    <h3>🔒 Works On Your Machine</h3>
+    <p>hrig is a desktop app. Your files and your connection details stay on your own computer, and you decide which agents and services you want to involve.</p>
+  </div>
+</div>
+
+<h2>💾 Download and Setup</h2>
+<div class="download-box">
+  <p><strong>Ready to try it?</strong> Visit the official releases page to download the application.</p>
+  <a class="btn" href="https://github.com/sagar9105/hrig/releases">⬇️ Download hrig</a>
+  <p class="btn-sub">Visit this link to download the application.</p>
+</div>
+
+<p>Follow these simple steps on a Windows computer:</p>
+<ol class="steps">
+  <li><strong>Open the download page.</strong> Click the download button above. It takes you to the project's releases page on GitHub, where the newest version is always listed at the top.</li>
+  <li><strong>Pick the Windows file.</strong> In the newest release, look under the section that lists downloadable files. Choose the file whose name mentions Windows. If you are unsure which one to pick, the file with the largest size is usually the complete package.</li>
+  <li><strong>Save it to your computer.</strong> Your browser will download the file into your Downloads folder. Wait until the download finishes before continuing.</li>
+  <li><strong>Open the file you downloaded.</strong> Go to your Downloads folder and double-click the file. If Windows shows a blue box asking whether you want to allow the app to make changes, click Yes.</li>
+  <li><strong>Let it start up.</strong> The first launch may take a few extra seconds while the app prepares itself. When the main window appears, hrig is ready to use.</li>
+</ol>
+
+<div class="note">
+  <strong>Tip:</strong> Keep the releases page bookmarked. New versions of hrig are published there, and you can repeat the same few steps whenever you want the newest improvements.
+</div>
+
+<h2>🚀 Your First Workspace</h2>
+<p>When hrig opens for the first time, you will see an empty window. Building your first workspace takes less than a minute.</p>
+<ol>
+  <li>Choose the option to create a new workspace and give it a name, such as the name of the project you are working on.</li>
+  <li>Add a panel. You can make it a terminal, a code editor, or an AI agent session.</li>
+  <li>Split the window to add more panels. Drag the dividing lines to change how much room each panel gets.</li>
+  <li>Point each panel at the folder that holds your project files. Once a folder is chosen, the editor will show its contents and the terminal will open in the right place.</li>
+</ol>
+<p>There is no wrong way to arrange things. If a layout does not feel right, rearrange it. Your workspace is saved, so the next time you open hrig it looks the way you left it.</p>
+
+<h2>🌐 Working with Remote Machines</h2>
+<p>One of the most useful parts of hrig is that your workspace does not have to live on the computer in front of you.</p>
+<h3>WSL on Windows</h3>
+<p>WSL lets you run a Linux environment inside Windows. If you already use it, hrig can connect to it so your terminal and editor panels operate inside that Linux environment, while the app window itself stays comfortably on your Windows desktop. You get Linux tools without leaving Windows.</p>
+<h3>SSH to Another Computer</h3>
+<p>SSH is a way to securely reach another computer. If you have access to a remote machine — a server, a workstation in the office or a computer in another room — hrig can open a connection to it. You provide the address and your sign-in details, and the folders and terminals from that machine appear in your workspace exactly as if they were local.</p>
+<p>This is handy when the computer doing the heavy lifting is not the one on your desk. Your screen stays responsive, and the work happens where it needs to happen.</p>
+
+<h2>🧭 Organizing Multiple AI Agents</h2>
+<p>When several AI agents work at the same time, it is easy to lose track of which one is doing what. hrig is built to solve that problem.</p>
+<ul>
+  <li><strong>One panel per agent.</strong> Each agent gets its own dedicated space, clearly separated from the others.</li>
+  <li><strong>Keep the editor in view.</strong> Put the code editor next to the agent panel so you can watch changes happen as they occur.</li>
+  <li><strong>Pair an agent with a terminal.</strong> Let one agent work while you run checks in the neighbouring terminal.</li>
+  <li><strong>Name your panels.</strong> Give each panel a clear label so you can find the right one at a glance.</li>
+  <li><strong>Save different layouts.</strong> Use one arrangement for reviewing work and another for starting something new.</li>
+</ul>
+
+<h2>🧰 Everyday Tips for a Smooth Experience</h2>
+<ul>
+  <li><strong>Close panels you are not using.</strong> Fewer panels means more room for the ones that matter.</li>
+  <li><strong>Give hrig a large window.</strong> The more screen space you have, the more comfortable a multi-panel layout becomes.</li>
+  <li><strong>Keep your project in one folder.</strong> A single tidy folder makes it easier for editors and agents to find what they need.</li>
+  <li><strong>Check the releases page occasionally.</strong> Updates often bring better stability and new features.</li>
+  <li><strong>Restart the app if a connection stalls.</strong> Closing and reopening hrig usually reconnects a remote machine straight away.</li>
+</ul>
+
+<h2>🙋 Getting Help</h2>
+<p>If something does not behave as expected, the releases page is the best starting point. It lists what has changed in each version and often mentions fixes for problems that other people have already reported. Reading the most recent entries can quickly tell you whether an issue is already known and whether a newer version solves it.</p>
+<p>Before reporting a problem, note down what you were doing when it happened, which version of hrig you are using, and what you expected to see instead. Clear details like these make it much easier for the project to help you.</p>
+
+<footer>
+  <p>hrig — a free, cross-platform desktop workspace for AI coding agents on Windows, macOS and Linux.</p>
+</footer>
+
+</div>
+</body>
+</html>
